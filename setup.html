@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API setup guide | KLIPOTA RADAR</title>
+<meta name="description" content="Step-by-step guide to get free Twitch API credentials (required) and a YouTube API key (optional) for KLIPOTA RADAR.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">KLIPOTA RADAR</a>
+    <nav><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="setup.html" aria-current="page">Setup</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>API setup guide</h1>
+<p class="lead">KLIPOTA RADAR needs free Twitch API credentials to work. A YouTube API key is optional and only needed for the YouTube search feature. Each setup takes a few minutes. This page opens from the <strong>Where can I get API keys?</strong> link in API SETTINGS.</p>
+<p><a href="#twitch">Twitch API (required)</a> &nbsp;|&nbsp; <a href="#youtube">YouTube API (optional)</a> &nbsp;|&nbsp; <a href="#help">Troubleshooting</a></p>
+
+<section id="twitch">
+  <h2>1. Twitch API (required)</h2>
+  <p>You only need a Twitch account. You can use your regular one.</p>
+  <ol>
+    <li><strong>Enable two-factor authentication.</strong> On twitch.tv open your profile menu, then <em>Settings</em>, then <em>Security and Privacy</em>, and set up two-factor authentication. Twitch requires it before you can register an application.</li>
+    <li><strong>Open the Twitch Developer Console</strong> at <a href="https://dev.twitch.tv/console" rel="noopener">dev.twitch.tv/console</a> and log in. If you just enabled two-factor authentication, refresh the page.</li>
+    <li>Open the <strong>Applications</strong> tab and click <strong>Register Your Application</strong>.</li>
+    <li><strong>Name:</strong> enter any name that nobody else uses, for example <code>KLIPOTA RADAR yourname</code>. Twitch requires the name to be unique.</li>
+    <li><strong>OAuth Redirect URLs:</strong> enter <code>http://localhost</code> and click <strong>Add</strong>.</li>
+    <li><strong>Category:</strong> choose <strong>Application Integration</strong>.</li>
+    <li>Tick <strong>I'm not a robot</strong> and click <strong>Create</strong>.</li>
+    <li>On the Applications list, click <strong>Manage</strong> next to your new application and copy the <strong>Client ID</strong>.</li>
+    <li>Click <strong>New Secret</strong>, confirm, and copy the <strong>Client Secret</strong> right away. Generating a new secret makes the old one stop working.</li>
+    <li>In KLIPOTA RADAR click <strong>API SETTINGS</strong>, paste the Client ID into <strong>Twitch Client ID</strong> and the Client Secret into <strong>Twitch Client Secret</strong>, and click <strong>Save</strong>.</li>
+  </ol>
+  <p class="note">Your keys are stored only on your computer, in a local <code>.env</code> file. Treat the Client Secret like a password: do not share it, the <code>.env</code> file, or screenshots of it. Create your own application instead of using someone else's credentials.</p>
+</section>
+
+<section id="youtube">
+  <h2>2. YouTube API (optional)</h2>
+  <p>Only needed for the YouTube search feature. KLIPOTA RADAR works fully with Twitch credentials alone, so you can skip this and come back later.</p>
+  <ol>
+    <li>Sign in with a Google account at <a href="https://console.cloud.google.com" rel="noopener">console.cloud.google.com</a>.</li>
+    <li><strong>Create a project.</strong> Open the project selector at the top, click <strong>New Project</strong>, name it <code>KLIPOTA RADAR</code>, click <strong>Create</strong>, and make sure the new project is selected.</li>
+    <li><strong>Enable the API.</strong> Open the <a href="https://console.cloud.google.com/apis/library" rel="noopener">API Library</a>, search for <strong>YouTube Data API v3</strong>, and click <strong>Enable</strong>.</li>
+    <li><strong>Create a key.</strong> Go to <strong>APIs &amp; Services</strong>, then <strong>Credentials</strong>, click <strong>Create credentials</strong>, choose <strong>API key</strong>, and copy the key.</li>
+    <li><strong>Restrict the key (recommended).</strong> Open the key, under <em>API restrictions</em> choose <strong>Restrict key</strong>, select <strong>YouTube Data API v3</strong>, and save.</li>
+    <li>In KLIPOTA RADAR click <strong>API SETTINGS</strong>, paste the key into <strong>YouTube API Key</strong>, and click <strong>Save</strong>.</li>
+  </ol>
+  <p class="note">Google gives each project a daily quota for the YouTube API. You can see your usage on the Quotas page of the Google Cloud console. If the quota runs out, YouTube search pauses until it resets; the Twitch features keep working. Keep your API key private and do not share your <code>.env</code> file.</p>
+</section>
+
+<section id="help">
+  <h2>Troubleshooting</h2>
+  <ul class="features">
+    <li><strong>No "Register Your Application" button on Twitch.</strong> Make sure two-factor authentication is enabled, then refresh the Developer Console.</li>
+    <li><strong>The app says the credentials are invalid.</strong> Copy the values again without spaces. If you generated a new Client Secret, update it in API SETTINGS.</li>
+    <li><strong>YouTube search does not work.</strong> Check that YouTube Data API v3 is enabled in your project, that the key is restricted to that API only, and that your daily quota is not used up.</li>
+  </ul>
+  <p>Still stuck? Email <a href="mailto:klipota.radar@gmail.com">klipota.radar@gmail.com</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>&copy; 2026 Hron, Ukraine. All rights reserved.</p>
+    <p><a href="terms.html">Terms of Service</a> &nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp; <a href="refund.html">Refund Policy</a> &nbsp; <a href="contact.html">Contact</a></p>
+    <p>Payments are processed by our merchant of record, Lemon Squeezy.</p>
+    <p>KLIPOTA RADAR is an independent product and is not affiliated with, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube or Google LLC. Twitch, YouTube and Google are trademarks of their respective owners.</p>
+  </div>
+</footer>
+</body>
+</html>
