@@ -34,3 +34,4 @@ code{background:var(--card);border:1px solid var(--line);padding:1px 5px;border-
 .plan .note{margin:4px 0 20px}
 .plan .btn{margin-top:auto;align-self:flex-start}
 nav a.lang{border:1px solid var(--line);padding:2px 8px;border-radius:4px;font-size:.9rem}
+.plans.single{grid-template-columns:minmax(220px,360px)}
