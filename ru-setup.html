@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройка API | KLIPOTA RADAR</title>
+<meta name="description" content="Пошаговая инструкция: как получить бесплатные учётные данные Twitch API (обязательно) и ключ YouTube API (необязательно) для KLIPOTA RADAR.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="ru-index.html">KLIPOTA RADAR</a>
+    <nav><a href="ru-index.html">Главная</a><a href="ru-pricing.html">Цены</a><a href="ru-setup.html" aria-current="page">Настройка</a><a href="ru-contact.html">Контакты</a><a class="lang" href="setup.html" hreflang="en" lang="en">EN</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>Настройка API</h1>
+<p class="lead">Для работы KLIPOTA RADAR нужны бесплатные учётные данные Twitch API. Ключ YouTube API необязателен и нужен только для поиска на YouTube. Каждая настройка занимает несколько минут. Эта страница открывается по ссылке <strong>Where can I get API keys?</strong> в окне API SETTINGS.</p>
+<p><a href="#twitch">Twitch API (обязательно)</a> &nbsp;|&nbsp; <a href="#youtube">YouTube API (необязательно)</a> &nbsp;|&nbsp; <a href="#help">Если что-то не работает</a></p>
+
+<section id="twitch">
+  <h2>1. Twitch API (обязательно)</h2>
+  <p>Вам нужен только аккаунт Twitch. Можно использовать обычный.</p>
+  <ol>
+    <li><strong>Включите двухфакторную аутентификацию.</strong> На twitch.tv откройте меню профиля, затем <em>Settings</em>, затем <em>Security and Privacy</em> и настройте двухфакторную аутентификацию. Twitch требует её до регистрации приложения.</li>
+    <li><strong>Откройте консоль разработчика Twitch</strong> по адресу <a href="https://dev.twitch.tv/console" rel="noopener">dev.twitch.tv/console</a> и войдите. Если вы только что включили двухфакторную аутентификацию, обновите страницу.</li>
+    <li>Откройте вкладку <strong>Applications</strong> и нажмите <strong>Register Your Application</strong>.</li>
+    <li><strong>Name:</strong> введите любое имя, которого нет ни у кого другого, например <code>KLIPOTA RADAR yourname</code>. Twitch требует, чтобы имя было уникальным.</li>
+    <li><strong>OAuth Redirect URLs:</strong> введите <code>http://localhost</code> и нажмите <strong>Add</strong>.</li>
+    <li><strong>Category:</strong> выберите <strong>Application Integration</strong>.</li>
+    <li>Отметьте <strong>I'm not a robot</strong> и нажмите <strong>Create</strong>.</li>
+    <li>В списке приложений нажмите <strong>Manage</strong> рядом с вашим приложением и скопируйте <strong>Client ID</strong>.</li>
+    <li>Нажмите <strong>New Secret</strong>, подтвердите и сразу скопируйте <strong>Client Secret</strong>. Если создать новый секрет, старый перестанет работать.</li>
+    <li>В KLIPOTA RADAR нажмите <strong>API SETTINGS</strong>, вставьте Client ID в поле <strong>Twitch Client ID</strong>, а Client Secret в поле <strong>Twitch Client Secret</strong> и нажмите <strong>Save</strong>.</li>
+  </ol>
+  <p class="note">Ваши ключи хранятся только на вашем компьютере, в локальном файле <code>.env</code>. Относитесь к Client Secret как к паролю: не передавайте его, файл <code>.env</code> и скриншоты с ним. Создайте собственное приложение и не используйте чужие учётные данные.</p>
+</section>
+
+<section id="youtube">
+  <h2>2. YouTube API (необязательно)</h2>
+  <p>Нужен только для поиска на YouTube. KLIPOTA RADAR полностью работает и с одними учётными данными Twitch, поэтому этот шаг можно пропустить и вернуться к нему позже.</p>
+  <ol>
+    <li>Войдите в аккаунт Google на <a href="https://console.cloud.google.com" rel="noopener">console.cloud.google.com</a>.</li>
+    <li><strong>Создайте проект.</strong> Откройте выбор проекта вверху, нажмите <strong>New Project</strong>, назовите его <code>KLIPOTA RADAR</code>, нажмите <strong>Create</strong> и убедитесь, что новый проект выбран.</li>
+    <li><strong>Включите API.</strong> Откройте <a href="https://console.cloud.google.com/apis/library" rel="noopener">API Library</a>, найдите <strong>YouTube Data API v3</strong> и нажмите <strong>Enable</strong>.</li>
+    <li><strong>Создайте ключ.</strong> Перейдите в <strong>APIs &amp; Services</strong>, затем <strong>Credentials</strong>, нажмите <strong>Create credentials</strong>, выберите <strong>API key</strong> и скопируйте ключ.</li>
+    <li><strong>Ограничьте ключ (рекомендуется).</strong> Откройте ключ, в разделе <em>API restrictions</em> выберите <strong>Restrict key</strong>, отметьте <strong>YouTube Data API v3</strong> и сохраните.</li>
+    <li>В KLIPOTA RADAR нажмите <strong>API SETTINGS</strong>, вставьте ключ в поле <strong>YouTube API Key</strong> и нажмите <strong>Save</strong>.</li>
+  </ol>
+  <p class="note">Google задаёт для каждого проекта дневную квоту на YouTube API. Расход видно на странице Quotas в консоли Google Cloud. Если квота закончится, поиск на YouTube приостановится до её обновления, а функции Twitch продолжат работать. Не передавайте свой API-ключ и файл <code>.env</code> другим людям.</p>
+</section>
+
+<section id="help">
+  <h2>Если что-то не работает</h2>
+  <ul class="features">
+    <li><strong>На Twitch нет кнопки «Register Your Application».</strong> Убедитесь, что двухфакторная аутентификация включена, и обновите консоль разработчика.</li>
+    <li><strong>Программа пишет, что учётные данные недействительны.</strong> Скопируйте значения заново без пробелов. Если вы создали новый Client Secret, обновите его в API SETTINGS.</li>
+    <li><strong>Поиск на YouTube не работает.</strong> Проверьте, что в вашем проекте включён YouTube Data API v3, что ключ ограничен только этим API и что дневная квота не исчерпана.</li>
+  </ul>
+  <p>Не получилось? Напишите на <a href="mailto:klipota.radar@gmail.com">klipota.radar@gmail.com</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>&copy; 2026 Hron, Украина. Все права защищены.</p>
+    <p><a href="ru-terms.html">Условия использования</a> &nbsp; <a href="ru-privacy.html">Политика конфиденциальности</a> &nbsp; <a href="ru-refund.html">Политика возврата</a> &nbsp; <a href="ru-contact.html">Контакты</a></p>
+    <p>Платежи обрабатывает наш официальный продавец (Merchant of Record) Lemon Squeezy.</p>
+    <p>KLIPOTA RADAR &mdash; независимый продукт, не связанный с Twitch Interactive, Inc., YouTube и Google LLC и не одобренный и не спонсируемый ими. Twitch, YouTube и Google являются товарными знаками их владельцев.</p>
+  </div>
+</footer>
+</body>
+</html>
