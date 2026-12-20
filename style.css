@@ -28,3 +28,9 @@ h2{font-size:1.25rem;margin:36px 0 8px}
 .site-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:24px 0}
 .site-footer p{margin:4px 0}
 code{background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.plan{display:flex;flex-direction:column}
+.plan .price{margin-bottom:4px}
+.plan .price span{display:block;font-size:1rem;margin-top:2px}
+.plan .note{margin:4px 0 20px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+nav a.lang{border:1px solid var(--line);padding:2px 8px;border-radius:4px;font-size:.9rem}
