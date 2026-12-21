@@ -35,3 +35,7 @@ code{background:var(--card);border:1px solid var(--line);padding:1px 5px;border-
 .plan .btn{margin-top:auto;align-self:flex-start}
 nav a.lang{border:1px solid var(--line);padding:2px 8px;border-radius:4px;font-size:.9rem}
 .plans.single{grid-template-columns:minmax(220px,360px)}
+.hero-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:8px 0 8px}
+figure.shot{margin:20px 0}
+figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figure.shot figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
