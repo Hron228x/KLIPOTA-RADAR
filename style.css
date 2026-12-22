@@ -39,3 +39,4 @@ nav a.lang{border:1px solid var(--line);padding:2px 8px;border-radius:4px;font-s
 figure.shot{margin:20px 0}
 figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 figure.shot figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
+.hash{display:block;word-break:break-all;padding:10px 12px}
